@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Emergency Alert System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Animated background grid -->
+  <div class="grid-bg"></div>
+
+  <!-- Scanning line effect -->
+  <div class="scan-line"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">ALERT<strong>SYS</strong></span>
+      </div>
+      <div class="status-bar">
+        <span class="dot" id="systemDot"></span>
+        <span id="systemStatus">SYSTEM READY</span>
+      </div>
+    </header>
+
+    <!-- Main card -->
+    <main class="card">
+
+      <!-- Alert level display -->
+      <div class="alert-level">
+        <span class="level-label">ALERT LEVEL</span>
+        <span class="level-value" id="alertLevel">STANDBY</span>
+      </div>
+
+      <!-- SOS Button -->
+      <div class="sos-wrapper">
+        <div class="sos-rings">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+        </div>
+        <button class="sos-btn" id="sosBtn" onclick="triggerSOS()">
+          <span class="sos-text">SOS</span>
+          <span class="sos-sub">PRESS TO ALERT</span>
+        </button>
+      </div>
+
+      <!-- Status panel -->
+      <div class="status-panel" id="statusPanel">
+        <div class="status-line">
+          <span class="status-prefix">▶</span>
+          <span id="statusMsg">Awaiting activation...</span>
+        </div>
+      </div>
+
+      <!-- Location display -->
+      <div class="location-card" id="locationCard" style="display:none;">
+        <div class="loc-header">📍 LOCATION ACQUIRED</div>
+        <div class="loc-coords" id="locCoords">—</div>
+        <a class="maps-link" id="mapsLink" href="#" target="_blank">Open in Google Maps →</a>
+      </div>
+
+      <!-- Success banner -->
+      <div class="success-banner" id="successBanner" style="display:none;">
+        <div class="success-icon">✓</div>
+        <div class="success-text">
+          <strong>ALERT DISPATCHED</strong>
+          <span>Emergency services have been notified</span>
+        </div>
+      </div>
+
+      <!-- Error banner -->
+      <div class="error-banner" id="errorBanner" style="display:none;">
+        <div class="error-icon">✕</div>
+        <div class="error-text" id="errorText">An error occurred.</div>
+      </div>
+
+      <!-- Reset button (shown after alert) -->
+      <button class="reset-btn" id="resetBtn" style="display:none;" onclick="resetSystem()">
+        ↺ RESET SYSTEM
+      </button>
+
+    </main>
+
+    <!-- Footer info -->
+    <footer class="footer">
+      <span>Smart Emergency Alert System</span>
+      <span class="sep">|</span>
+      <span>Backend: Flask · Frontend: Vanilla JS</span>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
